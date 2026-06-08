@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  # === ここから新規追記 ===
+  wifi-monitor:
+    build: ./wifi-monitor
+    container_name: wifi-monitor
+    restart: always
+    # ホスト（ラズパイ）のネットワークをそのまま使う設定（確実なping疎通のため）
+    network_mode: "host" 
+    volumes:
+      # ラズパイの実フォルダ : コンテナ内のパス
+      #- /home/essor/EssorBot/data:/app/data
+      - ./wifi-monitor/data:/app/wifi-monitor/data
+      #/home/essor/EssorBot
